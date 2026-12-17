@@ -384,6 +384,12 @@ a.social-icon:focus-visible {
     text-align: center;
 }
 
+/* Second caption line, nudged right of center like a handwritten aside. */
+.hint-next {
+    display: block;
+    transform: translateX(1.5em);
+}
+
 /* Hint wording follows the input: hover-capable fine pointers get "hover/click", others "tap". */
 .hint-hover {
     display: none;
