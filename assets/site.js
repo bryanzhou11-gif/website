@@ -6,7 +6,8 @@
     // follows the pointer while hovering. A touch or pen tap places it at the tap point,
     // and another tap hides it. Enter or Space reveals the whole photo, and pressing again
     // restores the sketch. The behavior follows each event's pointerType, so hybrid devices
-    // work with whichever input is used.
+    // work with whichever input is used. A double-click (or double-tap) reveals the whole
+    // photo for good: after that, nothing hides it until the page is reloaded.
     const control = document.querySelector(".portrait-reveal");
     if (control) {
         const svg = control.querySelector("svg");
@@ -15,6 +16,7 @@
         const FULL = 900; // radius that covers the whole portrait
         let lastPointer = "";
         let frame = 0;
+        let pinned = false;
 
         const toViewBox = (event) => {
             const point = svg.createSVGPoint();
@@ -37,14 +39,14 @@
         });
 
         control.addEventListener("pointerenter", (event) => {
-            if (event.pointerType !== "mouse") return;
+            if (pinned || event.pointerType !== "mouse") return;
             const p = toViewBox(event);
             place(p.x, p.y, RADIUS);
             setOn(true);
         });
 
         control.addEventListener("pointermove", (event) => {
-            if (event.pointerType !== "mouse") return;
+            if (pinned || event.pointerType !== "mouse") return;
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
                 const p = toViewBox(event);
@@ -54,12 +56,13 @@
         });
 
         control.addEventListener("pointerleave", (event) => {
-            if (event.pointerType !== "mouse") return;
+            if (pinned || event.pointerType !== "mouse") return;
             cancelAnimationFrame(frame);
             setOn(false);
         });
 
         control.addEventListener("click", (event) => {
+            if (pinned) return;
             const keyboard = event.detail === 0;
             // Mouse clicks change nothing: the spotlight already follows the pointer.
             if (!keyboard && lastPointer === "mouse") return;
@@ -76,8 +79,16 @@
             setOn(true);
         });
 
+        control.addEventListener("dblclick", (event) => {
+            event.preventDefault(); // no double-tap zoom or text selection
+            pinned = true;
+            cancelAnimationFrame(frame);
+            place(347, 236, FULL);
+            setOn(true);
+        });
+
         control.addEventListener("blur", () => {
-            if (lastPointer !== "mouse") setOn(false);
+            if (!pinned && lastPointer !== "mouse") setOn(false);
         });
     }
 

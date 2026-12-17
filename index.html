@@ -16,14 +16,17 @@
          "Portrait reveal" frame), so these defs stay aligned with the sketch at any size. -->
     <svg class="portrait-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
-            <!-- Figma "Portrait mask" (node 112:201), offset by the Masked headshot frame (43.857, 27.413). -->
+            <!-- Figma "Portrait mask" (node 112:201), offset by the Masked headshot frame (43.857, 27.413),
+                 then scaled 5% about its bounding-box center (361.21, 246.99) to reach the sketch's ink. -->
             <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
-                <polygon points="43.857,48.389 68.217,466.564 404.515,430.024 678.562,415.138 678.562,48.389 585.860,37.563 343.616,27.413"/>
+                <polygon points="43.857,48.389 68.217,466.564 404.515,430.024 678.562,415.138 678.562,48.389 585.860,37.563 343.616,27.413"
+                         transform="translate(361.21 246.99) scale(1.05) translate(-361.21 -246.99)"/>
             </clipPath>
             <!-- A band along the same polygon's edge: keeps the sketch's outer ink lines on top of the photo. -->
             <mask id="portrait-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="694" height="473">
                 <polygon points="43.857,48.389 68.217,466.564 404.515,430.024 678.562,415.138 678.562,48.389 585.860,37.563 343.616,27.413"
-                         fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+                         transform="translate(361.21 246.99) scale(1.05) translate(-361.21 -246.99)"
+                         fill="none" stroke="#fff" stroke-width="21" stroke-linejoin="round"/>
             </mask>
         </defs>
     </svg>
@@ -102,6 +105,8 @@
                             </defs>
                             <image class="portrait-sketch" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none"/>
                             <g class="portrait-photo" mask="url(#spotlight)">
+                                <!-- Black fill under the photo: the enlarged mask reaches a few units past the photo's left edge. -->
+                                <rect x="0" y="0" width="694" height="473" fill="#000" clip-path="url(#portrait-clip)"/>
                                 <image href="images/headshot-black.jpg" x="31" y="-27.8" width="759.4" height="501.8" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
                                 <image class="portrait-ink" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none" mask="url(#portrait-edge)"/>
                             </g>

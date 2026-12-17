@@ -226,6 +226,18 @@ a {
     transform-style: preserve-3d;
 }
 
+/* A slow, endless turntable spin. Only the middle rotateY changes: that is the house's
+   own up axis, so it turns in place without tipping. -60deg + 360deg = 300deg, which
+   lands back on the starting pose, so the loop is seamless. */
+@keyframes house-spin {
+    from { transform: rotateX(158deg) rotateY(-60deg) rotateZ(-180deg); }
+    to   { transform: rotateX(158deg) rotateY(300deg) rotateZ(-180deg); }
+}
+
+.house-model {
+    animation: house-spin 12s linear infinite;
+}
+
 .house-face {
     position: absolute;
     display: block;
@@ -357,6 +369,10 @@ a.social-icon:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .portrait-photo {
         transition: none;
+    }
+
+    .house-model {
+        animation: none;
     }
 }
 
@@ -517,4 +533,79 @@ a.social-icon:focus-visible {
     min-width: 0;
     font-size: 21px;
     line-height: normal;
+}
+
+/* ---------- one screen, no page scroll ----------
+   The page is locked to the viewport height. The portrait absorbs leftover height (it
+   shrinks to fit, never past its Figma size), and the larger type, cards and gaps are
+   capped by viewport height so short screens (e.g. laptops with browser chrome) still fit.
+   On tall screens every cap is above the Figma value, so the design is unchanged.
+   Below 520px of height (phones in landscape) fitting would make text unreadable, so the
+   page scrolls there instead. */
+@media (min-height: 520px) {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .page {
+        height: 100dvh;
+        padding-block: min(var(--page-py), 3dvh);
+        gap: min(var(--stack-gap), 4dvh);
+    }
+
+    .site-header {
+        flex: none;
+    }
+
+    .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: min(var(--stack-gap), 4dvh);
+    }
+
+    .about {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .about-heading {
+        font-size: min(var(--about-size), 12dvh);
+    }
+
+    .about-text {
+        font-size: min(var(--body-size), 3.6dvh);
+    }
+
+    .portrait-preview {
+        align-self: stretch;
+        justify-content: center;
+        min-height: 0;
+    }
+
+    /* Fill the space left, up to the Figma height; the SVG letterboxes inside ("meet"). */
+    .portrait-reveal {
+        flex: 0 1 var(--portrait-h);
+        min-height: 0;
+        aspect-ratio: auto;
+        max-height: var(--portrait-h);
+    }
+
+    .categories {
+        flex: none;
+    }
+
+    .category {
+        height: min(var(--card-h), 22dvh);
+        font-size: min(var(--card-size), 3.6dvh);
+    }
+}
+
+/* Stacked layouts (phones, tablet portrait): three stacked cards eat too much height on
+   phones, so cap them harder there. */
+@media (min-height: 520px) and (max-width: 599px) {
+    .category {
+        height: min(var(--card-h), 7dvh);
+    }
 }
