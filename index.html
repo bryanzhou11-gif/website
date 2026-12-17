@@ -71,10 +71,9 @@
             </div>
             <p class="site-title">bryan zhou</p>
             <nav class="social-links" aria-label="social">
-                <!-- No X profile URL supplied yet: shown as an icon only, not a link. -->
-                <span class="social-icon">
+                <a class="social-icon" href="https://x.com/bzhourobotics" target="_blank" rel="noopener">
                     <img src="assets/x-icon.png" alt="X">
-                </span>
+                </a>
                 <a class="social-icon" href="https://www.linkedin.com/in/bryan-zhou-9b17832b2/" target="_blank" rel="noopener">
                     <img src="assets/linkedin-icon.png" alt="LinkedIn">
                 </a>
@@ -89,18 +88,27 @@
                 </div>
 
                 <div class="portrait-preview">
-                    <button type="button" class="portrait-reveal" data-reveal="hover" aria-pressed="false" aria-label="reveal photo in sketch">
+                    <button type="button" class="portrait-reveal" aria-pressed="false" aria-label="reveal photo in sketch">
                         <svg class="portrait-art" viewBox="0 0 694 473" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                            <defs>
+                                <!-- Soft-edged spotlight. JS moves the circle to the pointer, in viewBox units. -->
+                                <radialGradient id="spotlight-fade">
+                                    <stop offset="0.55" stop-color="#fff" stop-opacity="1"/>
+                                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                                </radialGradient>
+                                <mask id="spotlight" maskUnits="userSpaceOnUse" x="0" y="0" width="694" height="473">
+                                    <circle class="spotlight-circle" cx="360" cy="215" r="95" fill="url(#spotlight-fade)"/>
+                                </mask>
+                            </defs>
                             <image class="portrait-sketch" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none"/>
-                            <g class="portrait-photo">
+                            <g class="portrait-photo" mask="url(#spotlight)">
                                 <image href="images/business-casual-headshot.jpg" x="43.857" y="-129.494" width="634.705" height="956.82" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
                                 <image class="portrait-ink" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none" mask="url(#portrait-edge)"/>
                             </g>
                         </svg>
                     </button>
                     <p class="portrait-caption">
-                        <span class="hint-hover">hover over the sketch to reveal</span><span class="hint-touch">tap the sketch to reveal</span> ·
-                        <button type="button" class="enlarge" data-dialog="portrait-dialog" aria-haspopup="dialog"><span class="hint-hover">click here to enlarge</span><span class="hint-touch">tap here to enlarge</span></button>
+                        <span class="hint-hover">hover over the sketch to reveal</span><span class="hint-touch">tap the sketch to reveal</span>
                     </p>
                 </div>
             </section>
@@ -160,22 +168,5 @@
         </div>
     </dialog>
 
-    <dialog class="sheet sheet-portrait" id="portrait-dialog" aria-label="portrait">
-        <div class="sheet-inner">
-            <div class="sheet-header">
-                <p class="sheet-type">CLICK OR TAP TO REVEAL</p>
-                <button type="button" class="sheet-close" data-close autofocus>Close</button>
-            </div>
-            <button type="button" class="portrait-reveal" data-reveal="toggle" aria-pressed="false" aria-label="reveal photo in sketch">
-                        <svg class="portrait-art" viewBox="0 0 694 473" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                            <image class="portrait-sketch" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none"/>
-                            <g class="portrait-photo">
-                                <image href="images/business-casual-headshot.jpg" x="43.857" y="-129.494" width="634.705" height="956.82" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
-                                <image class="portrait-ink" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none" mask="url(#portrait-edge)"/>
-                            </g>
-                        </svg>
-            </button>
-        </div>
-    </dialog>
 </body>
 </html>

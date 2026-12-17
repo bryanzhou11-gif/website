@@ -368,18 +368,6 @@ a.social-icon:focus-visible {
     text-align: center;
 }
 
-.enlarge {
-    padding: 2px 0;
-    border: 0;
-    background: none;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.enlarge:hover {
-    text-decoration: underline;
-}
-
 /* Hint wording follows the input: hover-capable fine pointers get "hover/click", others "tap". */
 .hint-hover {
     display: none;
@@ -445,10 +433,6 @@ a.social-icon:focus-visible {
     border-radius: 0;
     background: #fff;
     color: #000;
-}
-
-.sheet-portrait {
-    width: min(696px, calc(100vw - 32px));
 }
 
 .sheet::backdrop {
@@ -533,12 +517,4 @@ a.social-icon:focus-visible {
     min-width: 0;
     font-size: 21px;
     line-height: normal;
-}
-
-.sheet-portrait .portrait-reveal {
-    max-height: none;
-}
-
-.sheet-portrait .portrait-reveal:focus-visible {
-    outline-offset: -4px;
 }
