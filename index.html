@@ -3,74 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>bryan zhou | under construction</title>
+    <title>bryan zhou</title>
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f6dfc5;
-            font-family: "Nunito", sans-serif;
-            color: #ae7b5a;
-            text-align: center;
-            padding: 24px;
-        }
-        .card {
-            background-color: #ff8c00;
-            padding: 48px 40px;
-            max-width: 560px;
-            width: 100%;
-            clip-path: polygon(
-                10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px),
-                calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px
-            );
-        }
-        h1 {
-            font-family: "Momo Trust Display", sans-serif;
-            font-weight: 400;
-            color: white;
-            margin: 0 0 12px;
-            font-size: clamp(1.8rem, 6vw, 2.6rem);
-        }
-        p {
-            margin: 0;
-            color: #fff3e6;
-            font-size: 1.1rem;
-            line-height: 1.5;
-        }
-        .links {
-            margin-top: 28px;
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            align-items: center;
-        }
-        .links a {
-            color: #ae7b5a;
-            background-color: #f6dfc5;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            font-weight: 700;
-        }
-        .links a:hover { background-color: white; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=STIX+Two+Text&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 </head>
 <body>
-    <div class="card">
-        <h1>bryan zhou's website</h1>
-        <p>under construction! i'm rebuilding this site from scratch. check back soon.</p>
-        <div class="links">
-            <a href="https://www.linkedin.com/in/bryan-zhou-9b17832b2/" target="_blank" rel="noopener noreferrer">linkedin</a>
-            <a href="old/">see the old site</a>
-        </div>
+    <!-- Shared portrait geometry. Every portrait SVG uses viewBox 0 0 694 473 (the Figma
+         "Portrait reveal" frame), so these defs stay aligned with the sketch at any size. -->
+    <svg class="portrait-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Figma "Portrait mask" (node 112:201), offset by the Masked headshot frame (43.857, 27.413),
+                 then scaled 5% about its bounding-box center (361.21, 246.99) to reach the sketch's ink. -->
+            <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
+                <polygon points="43.857,48.389 68.217,466.564 404.515,430.024 678.562,415.138 678.562,48.389 585.860,37.563 343.616,27.413"
+                         transform="translate(361.21 246.99) scale(1.05) translate(-361.21 -246.99)"/>
+            </clipPath>
+            <!-- A band along the same polygon's edge: keeps the sketch's outer ink lines on top of the photo. -->
+            <mask id="portrait-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="694" height="473">
+                <polygon points="43.857,48.389 68.217,466.564 404.515,430.024 678.562,415.138 678.562,48.389 585.860,37.563 343.616,27.413"
+                         transform="translate(361.21 246.99) scale(1.05) translate(-361.21 -246.99)"
+                         fill="none" stroke="#fff" stroke-width="21" stroke-linejoin="round"/>
+            </mask>
+        </defs>
+    </svg>
+
+    <div class="page">
+        <header class="site-header">
+            <div class="home-control">
+                <a class="house-link" href="/" aria-label="bryan zhou, home">
+                    <span class="house" aria-hidden="true">
+                        <span class="house-model">
+              <img class="house-face" src="assets/house/mesh0.svg" alt="" style="width:29.259px;height:20.689px;left:9.48px;top:4.5px;transform:translateZ(0.055px) rotateX(45deg)">
+              <img class="house-face" src="assets/house/mesh1.svg" alt="" style="width:20.689px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px) rotateX(90deg) rotateY(-45deg)">
+              <img class="house-face" src="assets/house/mesh2.svg" alt="" style="width:29.259px;height:20.689px;left:38.74px;top:4.5px;transform:translateZ(0.055px) rotateX(135deg) rotateZ(180deg)">
+              <img class="house-face" src="assets/house/mesh3.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px) rotateY(-90deg)">
+              <img class="house-face" src="assets/house/mesh4.svg" alt="" style="width:10.836px;height:29.259px;left:9.48px;top:48.38px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="assets/house/mesh5.svg" alt="" style="width:29.259px;height:16.227px;left:20.32px;top:32.16px;transform:translateZ(14.685px) rotateY(90deg)">
+              <img class="house-face" src="assets/house/mesh6.svg" alt="" style="width:7.587px;height:29.259px;left:20.32px;top:32.16px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="assets/house/mesh7.svg" alt="" style="width:29.259px;height:16.227px;left:27.9px;top:32.16px;transform:translateZ(-14.574px) rotateY(-90deg)">
+              <img class="house-face" src="assets/house/mesh8.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(14.685px)">
+              <img class="house-face" src="assets/house/mesh9.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px)">
+              <img class="house-face" src="assets/house/mesh10.svg" alt="" style="width:10.836px;height:29.259px;left:27.9px;top:48.38px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="assets/house/mesh11.svg" alt="" style="width:29.259px;height:29.259px;left:38.74px;top:19.13px;transform:translateZ(14.685px) rotateY(90deg)">
+              <img class="house-face" src="assets/house/mesh12.svg" alt="" style="width:20.689px;height:29.259px;left:24.11px;top:4.5px;transform:translateZ(-14.574px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh13.svg" alt="" style="width:27.292px;height:29.259px;left:3.94px;top:20.86px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(-45deg)">
+              <img class="house-face" src="assets/house/mesh14.svg" alt="" style="width:1.229px;height:29.259px;left:3.94px;top:20.86px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+              <img class="house-face" src="assets/house/mesh15.svg" alt="" style="width:27.292px;height:29.259px;left:4.81px;top:21.73px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh16.svg" alt="" style="width:27.289px;height:29.259px;left:24.11px;top:2.43px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+              <img class="house-face" src="assets/house/mesh17.svg" alt="" style="width:1.463px;height:29.259px;left:43.41px;top:21.72px;transform:translateZ(14.574px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh18.svg" alt="" style="width:20.331px;height:20.331px;left:24.11px;top:1.39px;transform:translateZ(14.575px)">
+              <img class="house-face" src="assets/house/mesh19.svg" alt="" style="width:20.331px;height:20.331px;left:44.44px;top:1.39px;transform:translateZ(-14.684px) rotateX(180deg) rotateZ(180deg)">
+              <img class="house-face" src="assets/house/mesh20.svg" alt="" style="width:27.289px;height:29.259px;left:25.14px;top:1.39px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh21.svg" alt="" style="width:0.504px;height:29.259px;left:25.14px;top:1.39px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh22.svg" alt="" style="width:1.229px;height:29.259px;left:24.63px;top:0.17px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh23.svg" alt="" style="width:21.558px;height:21.558px;left:25.5px;top:0.17px;transform:translateZ(-14.684px) rotateX(-180deg) rotateZ(180deg)">
+              <img class="house-face" src="assets/house/mesh24.svg" alt="" style="width:21.558px;height:21.558px;left:25.5px;top:0.17px;transform:translateZ(14.575px) rotateX(-180deg) rotateZ(180deg)">
+              <img class="house-face" src="assets/house/mesh25.svg" alt="" style="width:0.504px;height:29.259px;left:24.28px;top:0.52px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(-44.999deg)">
+              <img class="house-face" src="assets/house/mesh26.svg" alt="" style="width:1.558px;height:1.558px;left:24.28px;top:0px;transform:translateZ(-14.684px) rotateX(-179.984deg) rotateY(0.016deg) rotateZ(180deg)">
+              <img class="house-face" src="assets/house/mesh27.svg" alt="" style="width:1.558px;height:1.558px;left:22.72px;top:0px;transform:translateZ(14.574px) rotateX(0.016deg) rotateY(-0.016deg)">
+              <img class="house-face" src="assets/house/mesh28.svg" alt="" style="width:1.463px;height:29.259px;left:22.72px;top:1.03px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(-44.999deg)">
+              <img class="house-face" src="assets/house/mesh29.svg" alt="" style="width:0.74px;height:29.259px;left:23.75px;top:0px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="assets/house/mesh30.svg" alt="" style="width:0.74px;height:29.259px;left:22.72px;top:1.03px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+                        </span>
+                    </span>
+                </a>
+            </div>
+            <p class="site-title">bryan zhou</p>
+            <nav class="social-links" aria-label="social">
+                <a class="social-icon" href="https://x.com/bzhourobotics" target="_blank" rel="noopener">
+                    <img src="assets/x-icon.png" alt="X">
+                </a>
+                <a class="social-icon" href="https://www.linkedin.com/in/bryan-zhou-9b17832b2/" target="_blank" rel="noopener">
+                    <img src="assets/linkedin-icon.png" alt="LinkedIn">
+                </a>
+            </nav>
+        </header>
+
+        <main class="content">
+            <section class="about" aria-labelledby="about-heading">
+                <div class="about-copy">
+                    <h1 id="about-heading" class="about-heading">about</h1>
+                    <p class="about-text">im a ucla freshman exploring different avenues! click the boxes to see my past projects in each related field</p>
+                </div>
+
+                <div class="portrait-preview">
+                    <button type="button" class="portrait-reveal" aria-pressed="false" aria-label="reveal photo in sketch">
+                        <svg class="portrait-art" viewBox="0 0 694 473" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                            <defs>
+                                <!-- Soft-edged spotlight. JS moves the circle to the pointer, in viewBox units. -->
+                                <radialGradient id="spotlight-fade">
+                                    <stop offset="0.55" stop-color="#fff" stop-opacity="1"/>
+                                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                                </radialGradient>
+                                <mask id="spotlight" maskUnits="userSpaceOnUse" x="0" y="0" width="694" height="473">
+                                    <circle class="spotlight-circle" cx="360" cy="215" r="95" fill="url(#spotlight-fade)"/>
+                                </mask>
+                            </defs>
+                            <image class="portrait-sketch" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none"/>
+                            <g class="portrait-photo" mask="url(#spotlight)">
+                                <!-- Black fill under the photo: the enlarged mask reaches a few units past the photo's left edge. -->
+                                <rect x="0" y="0" width="694" height="473" fill="#000" clip-path="url(#portrait-clip)"/>
+                                <image href="images/headshot-black.jpg" x="31" y="-27.8" width="759.4" height="501.8" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
+                                <image class="portrait-ink" href="assets/portrait-sketch.png" x="0" y="3.73" width="694" height="465.54" preserveAspectRatio="none" mask="url(#portrait-edge)"/>
+                            </g>
+                        </svg>
+                    </button>
+                    <p class="portrait-caption">
+                        <span class="hint-hover">hover over the sketch to reveal</span><span class="hint-touch">tap the sketch to reveal</span>
+                    </p>
+                </div>
+            </section>
+
+            <section class="categories" aria-label="project categories">
+                <button type="button" class="category" data-dialog="projects-hardware" aria-haspopup="dialog">hardware engineering</button>
+                <button type="button" class="category" data-dialog="projects-software" aria-haspopup="dialog">software engineering</button>
+                <button type="button" class="category" data-dialog="projects-design" aria-haspopup="dialog">design</button>
+            </section>
+        </main>
     </div>
+
+    <dialog class="sheet" id="projects-hardware" aria-labelledby="projects-hardware-title">
+        <div class="sheet-inner">
+            <div class="sheet-header">
+                <p class="sheet-type">PROJECTS</p>
+                <button type="button" class="sheet-close" data-close autofocus>Close</button>
+            </div>
+            <div class="project-list">
+                <h2 class="project-category" id="projects-hardware-title">hardware engineering</h2>
+                <ol>
+                    <li><span class="project-index">01</span><span class="project-name">Moveable Laser</span></li>
+                    <li><span class="project-index">02</span><span class="project-name">Pull-up Bar</span></li>
+                </ol>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="sheet" id="projects-software" aria-labelledby="projects-software-title">
+        <div class="sheet-inner">
+            <div class="sheet-header">
+                <p class="sheet-type">PROJECTS</p>
+                <button type="button" class="sheet-close" data-close autofocus>Close</button>
+            </div>
+            <div class="project-list">
+                <h2 class="project-category" id="projects-software-title">software engineering</h2>
+                <ol>
+                    <li><span class="project-index">01</span><span class="project-name">Propeller Geometry Extrapolator</span></li>
+                </ol>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="sheet" id="projects-design" aria-labelledby="projects-design-title">
+        <div class="sheet-inner">
+            <div class="sheet-header">
+                <p class="sheet-type">PROJECTS</p>
+                <button type="button" class="sheet-close" data-close autofocus>Close</button>
+            </div>
+            <div class="project-list">
+                <h2 class="project-category" id="projects-design-title">design</h2>
+                <ol>
+                    <li><span class="project-index">01</span><span class="project-name">Haptics &amp; Sounds</span></li>
+                    <li><span class="project-index">02</span><span class="project-name">Case Studies Webpage</span></li>
+                </ol>
+            </div>
+        </div>
+    </dialog>
+
 </body>
 </html>

@@ -1,0 +1,611 @@
+/* bryan zhou: homepage. Values come from the Figma "midfi" frames:
+   phone 390, tablet portrait 768, tablet landscape 1024, laptop 1280, desktop 1465. */
+
+@font-face {
+    font-family: "CMU Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/cmu-serif-500-roman.woff2") format("woff2");
+}
+
+:root {
+    --font-body: "STIX Two Text", "STIX Two", "Times New Roman", serif;
+    --font-cm: "CMU Serif", "Computer Modern Serif", "Latin Modern Roman", serif;
+    --font-hand: "Annie Use Your Telescope", cursive;
+
+    /* phone (390 × 844) */
+    --page-py: 16px;
+    --page-px: 20px;
+    --stack-gap: 24px;
+    --header-h: 62px;
+    --header-px: 10px;
+    --house-scale: 0.7639;
+    --house-top: -10px;
+    --title-size: 28px;
+    --icon-size: 22px;
+    --icon-gap: 12px;
+    --about-gap: 18px 32px;
+    --copy-gap: 8px;
+    --about-size: 60px;
+    --body-size: 20px;
+    --copy-max: none;
+    --portrait-max-w: none;
+    --portrait-h: 224px;
+    --caption-size: 16px;
+    --card-gap: 10px 28px;
+    --card-h: 62px;
+    --card-size: 20px;
+}
+
+/* tablet portrait (768 × 1024) */
+@media (min-width: 600px) {
+    :root {
+        --page-py: 24px;
+        --page-px: 32px;
+        --stack-gap: 36px;
+        --header-h: 74px;
+        --header-px: 18px;
+        --house-scale: 0.8889;
+        --house-top: -13px;
+        --title-size: 36px;
+        --icon-size: 27px;
+        --icon-gap: 16px;
+        --about-gap: 24px 32px;
+        --copy-gap: 14px;
+        --about-size: 76px;
+        --body-size: 24px;
+        --copy-max: 560px;
+        --portrait-max-w: 480px;
+        --portrait-h: 318px;
+        --caption-size: 18px;
+        --card-gap: 28px 16px;
+        --card-h: 138px;
+        --card-size: 21px;
+    }
+}
+
+/* tablet landscape (1024 × 768): two columns from here up */
+@media (min-width: 900px) {
+    :root {
+        --page-px: 36px;
+        --stack-gap: 38px;
+        --header-h: 78px;
+        --title-size: 40px;
+        --about-gap: 32px 42px;
+        --about-size: 86px;
+        --copy-max: none;
+        --portrait-max-w: none;
+        --portrait-h: 330px;
+        --card-gap: 28px 20px;
+        --card-h: 158px;
+        --card-size: 22px;
+    }
+}
+
+/* laptop (1280 × 800) */
+@media (min-width: 1180px) {
+    :root {
+        --page-py: 28px;
+        --page-px: 48px;
+        --stack-gap: 44px;
+        --header-h: 88px;
+        --house-scale: 1;
+        --house-top: -14px;
+        --title-size: 48px;
+        --icon-size: 32px;
+        --about-size: 100px;
+        --body-size: 28px;
+        --portrait-h: 344px;
+        --card-gap: 28px 24px;
+        --card-h: 178px;
+        --card-size: 25px;
+    }
+}
+
+/* desktop (1465 × 1024) */
+@media (min-width: 1400px) {
+    :root {
+        --page-py: 35px;
+        --stack-gap: 48px;
+        --header-h: 115px;
+        --header-px: 38px;
+        --house-scale: 1.3889;
+        --house-top: -18px;
+        --title-size: 64px;
+        --icon-size: 50px;
+        --icon-gap: 35px;
+        --about-size: 128px;
+        --body-size: 36px;
+        --portrait-h: 401px;
+        --caption-size: 20px;
+        --card-gap: 28px 51px;
+        --card-h: 249px;
+        --card-size: 36px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: var(--font-body);
+}
+
+button,
+a {
+    font: inherit;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+}
+
+.portrait-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: var(--page-py) var(--page-px);
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    height: var(--header-h);
+    padding: 0 var(--header-px);
+    background: #000;
+    border: 1px solid #fff;
+    overflow: clip;
+}
+
+.home-control,
+.social-links {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+}
+
+.home-control {
+    position: relative;
+}
+
+.house-link {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(57.6px * var(--house-scale));
+    height: 100%;
+}
+
+.house-link:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
+}
+
+/* The 3D house from Figma: 31 faces positioned at the laptop size, scaled per breakpoint. */
+.house {
+    position: absolute;
+    left: 0;
+    top: var(--house-top);
+    width: 57.6px;
+    height: 69.84px;
+    transform: scale(var(--house-scale));
+    transform-origin: 0 0;
+    transform-style: preserve-3d;
+}
+
+.house-model {
+    position: absolute;
+    inset: 40%;
+    transform-origin: 219% 396%;
+    transform: rotateX(158deg) rotateY(-60deg) rotateZ(-180deg);
+    transform-style: preserve-3d;
+}
+
+/* A slow, endless turntable spin. Only the middle rotateY changes: that is the house's
+   own up axis, so it turns in place without tipping. -60deg + 360deg = 300deg, which
+   lands back on the starting pose, so the loop is seamless. */
+@keyframes house-spin {
+    from { transform: rotateX(158deg) rotateY(-60deg) rotateZ(-180deg); }
+    to   { transform: rotateX(158deg) rotateY(300deg) rotateZ(-180deg); }
+}
+
+.house-model {
+    animation: house-spin 12s linear infinite;
+}
+
+.house-face {
+    position: absolute;
+    display: block;
+    max-width: none;
+    transform-origin: 0 0;
+}
+
+.site-title {
+    flex: none;
+    margin: 0;
+    color: #fff;
+    font-size: var(--title-size);
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--icon-gap);
+}
+
+.social-icon {
+    display: block;
+    flex: none;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border: 1px solid #fff;
+}
+
+.social-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a.social-icon:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- about ---------- */
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap);
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--about-gap);
+}
+
+.about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--copy-gap);
+    width: 100%;
+    max-width: var(--copy-max);
+    min-width: 0;
+}
+
+.about-heading {
+    margin: 0;
+    font-family: var(--font-cm);
+    font-size: var(--about-size);
+    font-weight: 400;
+    line-height: normal;
+}
+
+.about-text {
+    margin: 0;
+    font-size: var(--body-size);
+    line-height: 1.26;
+}
+
+.portrait-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    max-width: var(--portrait-max-w);
+    min-width: 0;
+}
+
+@media (min-width: 900px) {
+    .about {
+        flex-direction: row;
+    }
+
+    .about-copy,
+    .portrait-preview {
+        flex: 1 1 0;
+    }
+}
+
+.portrait-reveal {
+    display: block;
+    width: 100%;
+    aspect-ratio: 694 / 473;
+    max-height: var(--portrait-h);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.portrait-photo {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.portrait-reveal[aria-pressed="true"] .portrait-photo {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait-photo {
+        transition: none;
+    }
+
+    .house-model {
+        animation: none;
+    }
+}
+
+.portrait-caption {
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: var(--caption-size);
+    line-height: 1.202;
+    text-align: center;
+}
+
+/* Hint wording follows the input: hover-capable fine pointers get "hover/click", others "tap". */
+.hint-hover {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hint-hover {
+        display: inline;
+    }
+
+    .hint-touch {
+        display: none;
+    }
+}
+
+/* ---------- project categories ---------- */
+
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+}
+
+@media (min-width: 600px) {
+    .categories {
+        flex-direction: row;
+    }
+}
+
+.category {
+    flex: none;
+    min-width: 0;
+    height: var(--card-h);
+    padding: 0 10px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: var(--card-size);
+    line-height: normal;
+    text-align: center;
+    cursor: pointer;
+}
+
+@media (min-width: 600px) {
+    .category {
+        flex: 1 1 0;
+    }
+}
+
+.category:hover {
+    background: #f4f4f4;
+}
+
+/* ---------- dialogs ---------- */
+
+.sheet {
+    width: min(344px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+}
+
+.sheet::backdrop {
+    background: rgb(0 0 0 / 0.4);
+}
+
+.sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 16px;
+    background: #000;
+    color: #fff;
+}
+
+.sheet-type {
+    margin: 0;
+    font-size: 14px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.sheet-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sheet-close:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px;
+}
+
+.project-category {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.project-list ol {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #c4c4c4;
+}
+
+.project-index {
+    flex: none;
+    color: #474747;
+    font-size: 16px;
+    line-height: normal;
+}
+
+.project-name {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 21px;
+    line-height: normal;
+}
+
+/* ---------- one screen, no page scroll ----------
+   The page is locked to the viewport height. The portrait absorbs leftover height (it
+   shrinks to fit, never past its Figma size), and the larger type, cards and gaps are
+   capped by viewport height so short screens (e.g. laptops with browser chrome) still fit.
+   On tall screens every cap is above the Figma value, so the design is unchanged.
+   Below 520px of height (phones in landscape) fitting would make text unreadable, so the
+   page scrolls there instead. */
+@media (min-height: 520px) {
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .page {
+        height: 100dvh;
+        padding-block: min(var(--page-py), 3dvh);
+        gap: min(var(--stack-gap), 4dvh);
+    }
+
+    .site-header {
+        flex: none;
+    }
+
+    .content {
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: min(var(--stack-gap), 4dvh);
+    }
+
+    .about {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .about-heading {
+        font-size: min(var(--about-size), 12dvh);
+    }
+
+    .about-text {
+        font-size: min(var(--body-size), 3.6dvh);
+    }
+
+    .portrait-preview {
+        align-self: stretch;
+        justify-content: center;
+        min-height: 0;
+    }
+
+    /* Fill the space left, up to the Figma height; the SVG letterboxes inside ("meet"). */
+    .portrait-reveal {
+        flex: 0 1 var(--portrait-h);
+        min-height: 0;
+        aspect-ratio: auto;
+        max-height: var(--portrait-h);
+    }
+
+    .categories {
+        flex: none;
+    }
+
+    .category {
+        height: min(var(--card-h), 22dvh);
+        font-size: min(var(--card-size), 3.6dvh);
+    }
+}
+
+/* Stacked layouts (phones, tablet portrait): three stacked cards eat too much height on
+   phones, so cap them harder there. */
+@media (min-height: 520px) and (max-width: 599px) {
+    .category {
+        height: min(var(--card-h), 7dvh);
+    }
+}
