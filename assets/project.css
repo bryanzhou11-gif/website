@@ -265,7 +265,7 @@
 .deck {
     position: relative;
     width: 100%;
-    aspect-ratio: 571 / 315;
+    aspect-ratio: 16 / 9; /* the exported slides are 16:9 (Figma frame was 571:315) */
     background: #f2f2f2;
 }
 
