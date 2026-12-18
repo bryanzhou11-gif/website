@@ -1,0 +1,395 @@
+/* Project pages. Layout values come from the Figma "Project pages type 1/2/3" frames
+   (1465 wide, content 1364 wide). The header, fonts and breakpoints come from site.css. */
+
+.project-page .page {
+    max-width: 1500px;
+}
+
+/* ---------- title and its two offset rules ---------- */
+
+.project-head {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 2vw, 20px);
+}
+
+.project-title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(40px, 6.6vw, 96px);
+    font-weight: 400;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+/* Figma: two 1px rules, 23px apart, the lower one shifted right. */
+.title-rules {
+    position: relative;
+    height: 24px;
+}
+
+.title-rules::before,
+.title-rules::after {
+    content: "";
+    position: absolute;
+    height: 0;
+    border-top: 1px solid #000;
+}
+
+.title-rules::before {
+    top: 0;
+    left: 10%;
+    right: 7.5%;
+}
+
+.title-rules::after {
+    top: 23px;
+    left: 16%;
+    right: 1.5%;
+}
+
+/* ---------- shared body text ---------- */
+
+.project-text {
+    font-size: 20px;
+    line-height: normal;
+}
+
+.project-text > * {
+    margin: 0;
+}
+
+.project-text > * + * {
+    margin-top: 1em;
+}
+
+.project-text ul {
+    padding-left: 30px;
+}
+
+.project-text ul + p,
+.project-text p + ul {
+    margin-top: 0.4em;
+}
+
+.project-text li + li {
+    margin-top: 0.2em;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 1.5em;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.project-link.docs {
+    color: #71a5ff;
+}
+
+.project-link.repo {
+    color: #8ca7ff;
+}
+
+.project-body {
+    display: grid;
+    gap: 40px;
+    padding-bottom: 48px;
+}
+
+/* ---------- type 1: written overview + image carousel ---------- */
+
+@media (min-width: 900px) {
+    .type-1 .project-body {
+        grid-template-columns: minmax(0, 547fr) minmax(0, 673fr);
+        column-gap: clamp(24px, 4vw, 72px);
+        align-items: start;
+        padding-left: clamp(0px, 4.5vw, 66px);
+    }
+
+    .type-1 .project-text {
+        padding-top: 34px;
+    }
+
+    .type-1 .project-link.docs {
+        display: block;
+        margin-left: auto;
+        width: fit-content;
+    }
+}
+
+/* Figma carousel frame: 673 × 536. The current image is 497 × 348 at (88, 61); the next
+   two sit behind it at (108, 116) and (120, 156), at 50% and 25% opacity. */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 673px;
+    aspect-ratio: 673 / 536;
+    margin-inline: auto;
+}
+
+.carousel-track {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.carousel-slide {
+    position: absolute;
+    width: 73.85%;
+    height: 64.93%;
+    left: 13.08%;
+    top: 11.38%;
+    margin: 0;
+    background: #f2f2f2;
+    opacity: 0;
+    visibility: hidden;
+    transition: left 0.3s ease, top 0.3s ease, opacity 0.3s ease;
+}
+
+.carousel-slide img,
+.carousel-slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.carousel-slide[data-pos="0"] {
+    z-index: 3;
+    opacity: 1;
+    visibility: visible;
+}
+
+.carousel-slide[data-pos="1"] {
+    z-index: 2;
+    left: 16.05%;
+    top: 21.64%;
+    opacity: 0.5;
+    visibility: visible;
+}
+
+.carousel-slide[data-pos="2"] {
+    z-index: 1;
+    left: 17.83%;
+    top: 29.1%;
+    opacity: 0.25;
+    visibility: visible;
+}
+
+.carousel-slide:not([data-pos="0"]) {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-slide {
+        transition: none;
+    }
+}
+
+.carousel-btn {
+    position: absolute;
+    z-index: 4;
+    top: 33.58%;
+    width: 7.43%;
+    max-width: 50px;
+    height: 20.52%;
+    max-height: 110px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.carousel-btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-btn.prev {
+    left: 0;
+}
+
+.carousel-btn.next {
+    right: 0.9%;
+}
+
+.carousel-btn:hover img {
+    filter: brightness(0.85);
+}
+
+.carousel-btn:focus-visible {
+    border-radius: 25px;
+}
+
+.carousel-status {
+    position: absolute;
+    left: 13.08%;
+    bottom: 0;
+    margin: 0;
+    font-size: 14px;
+    color: #474747;
+}
+
+/* ---------- type 2: slide deck + written explanation ---------- */
+
+@media (min-width: 900px) {
+    .type-2 .project-body {
+        grid-template-columns: minmax(0, 571fr) minmax(0, 547fr);
+        column-gap: clamp(24px, 5vw, 73px);
+        align-items: start;
+        padding-left: clamp(0px, 5.5vw, 80px);
+        padding-top: 40px;
+    }
+
+    .type-2 .project-text {
+        padding-top: 22px;
+    }
+
+    .type-2 .project-link.repo {
+        display: block;
+        margin-left: auto;
+        margin-top: 4em;
+        width: fit-content;
+    }
+}
+
+/* Figma deck: 571 × 315, with a 91 × 22 black control bar at (464, 286). */
+.deck {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* the exported slides are 16:9 (Figma frame was 571:315) */
+    background: #f2f2f2;
+}
+
+.deck-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    visibility: hidden;
+}
+
+.deck-slide.is-current {
+    visibility: visible;
+}
+
+.deck-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.deck-controls {
+    position: absolute;
+    right: 2.8%;
+    bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 10px 0 4px;
+    background: #000;
+    color: #fff;
+}
+
+.deck-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.deck-btn img {
+    width: 12px;
+    height: 10.5px;
+}
+
+.deck-btn.prev img {
+    transform: rotate(-90deg);
+}
+
+.deck-btn.next img {
+    transform: rotate(90deg);
+}
+
+.deck-btn:focus-visible {
+    outline-color: #fff;
+    outline-offset: -2px;
+}
+
+.deck-label {
+    margin: 0 0 0 6px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* ---------- type 3: lofi / midfi / hifi sketch gallery ---------- */
+
+.type-3 .project-intro {
+    margin: 0;
+    padding-left: clamp(0px, 8.5vw, 124px);
+    font-size: 20px;
+}
+
+.sketch-stages {
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 700px) {
+    .sketch-stages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(16px, 4vw, 48px);
+    }
+}
+
+.sketch-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 37px;
+}
+
+.sketch-stage h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.type-3 .project-intro {
+    max-width: 900px;
+}
+
+.sketch-stages {
+    align-items: start;
+}
+
+/* Sketches keep their own proportions (paper scans are wide, phone screens tall);
+   each opens full size in a new tab. */
+.sketch-stage a {
+    display: block;
+    width: 100%;
+    max-width: 377px;
+}
+
+.sketch-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e3e3e3;
+}
