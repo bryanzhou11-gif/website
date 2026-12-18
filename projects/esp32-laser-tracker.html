@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>esp32 laser tracker | bryan zhou</title>
+    <meta name="description" content="An ESP32-CAM and two servos make a remotely controllable laser and camera.">
+    <link rel="icon" href="../images/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=STIX+Two+Text&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/project.css">
+    <script src="../assets/project.js" defer></script>
+</head>
+<body class="project-page type-1">
+    <div class="page">
+        <header class="site-header">
+            <div class="home-control">
+                <a class="house-link" href="/" aria-label="bryan zhou, home">
+                    <span class="house" aria-hidden="true">
+                        <span class="house-model">
+              <img class="house-face" src="../assets/house/mesh0.svg" alt="" style="width:29.259px;height:20.689px;left:9.48px;top:4.5px;transform:translateZ(0.055px) rotateX(45deg)">
+              <img class="house-face" src="../assets/house/mesh1.svg" alt="" style="width:20.689px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px) rotateX(90deg) rotateY(-45deg)">
+              <img class="house-face" src="../assets/house/mesh2.svg" alt="" style="width:29.259px;height:20.689px;left:38.74px;top:4.5px;transform:translateZ(0.055px) rotateX(135deg) rotateZ(180deg)">
+              <img class="house-face" src="../assets/house/mesh3.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px) rotateY(-90deg)">
+              <img class="house-face" src="../assets/house/mesh4.svg" alt="" style="width:10.836px;height:29.259px;left:9.48px;top:48.38px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="../assets/house/mesh5.svg" alt="" style="width:29.259px;height:16.227px;left:20.32px;top:32.16px;transform:translateZ(14.685px) rotateY(90deg)">
+              <img class="house-face" src="../assets/house/mesh6.svg" alt="" style="width:7.587px;height:29.259px;left:20.32px;top:32.16px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="../assets/house/mesh7.svg" alt="" style="width:29.259px;height:16.227px;left:27.9px;top:32.16px;transform:translateZ(-14.574px) rotateY(-90deg)">
+              <img class="house-face" src="../assets/house/mesh8.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(14.685px)">
+              <img class="house-face" src="../assets/house/mesh9.svg" alt="" style="width:29.259px;height:29.259px;left:9.48px;top:19.13px;transform:translateZ(-14.574px)">
+              <img class="house-face" src="../assets/house/mesh10.svg" alt="" style="width:10.836px;height:29.259px;left:27.9px;top:48.38px;transform:translateZ(14.685px) rotateX(-90deg)">
+              <img class="house-face" src="../assets/house/mesh11.svg" alt="" style="width:29.259px;height:29.259px;left:38.74px;top:19.13px;transform:translateZ(14.685px) rotateY(90deg)">
+              <img class="house-face" src="../assets/house/mesh12.svg" alt="" style="width:20.689px;height:29.259px;left:24.11px;top:4.5px;transform:translateZ(-14.574px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh13.svg" alt="" style="width:27.292px;height:29.259px;left:3.94px;top:20.86px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(-45deg)">
+              <img class="house-face" src="../assets/house/mesh14.svg" alt="" style="width:1.229px;height:29.259px;left:3.94px;top:20.86px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+              <img class="house-face" src="../assets/house/mesh15.svg" alt="" style="width:27.292px;height:29.259px;left:4.81px;top:21.73px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh16.svg" alt="" style="width:27.289px;height:29.259px;left:24.11px;top:2.43px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+              <img class="house-face" src="../assets/house/mesh17.svg" alt="" style="width:1.463px;height:29.259px;left:43.41px;top:21.72px;transform:translateZ(14.574px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh18.svg" alt="" style="width:20.331px;height:20.331px;left:24.11px;top:1.39px;transform:translateZ(14.575px)">
+              <img class="house-face" src="../assets/house/mesh19.svg" alt="" style="width:20.331px;height:20.331px;left:44.44px;top:1.39px;transform:translateZ(-14.684px) rotateX(180deg) rotateZ(180deg)">
+              <img class="house-face" src="../assets/house/mesh20.svg" alt="" style="width:27.289px;height:29.259px;left:25.14px;top:1.39px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh21.svg" alt="" style="width:0.504px;height:29.259px;left:25.14px;top:1.39px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh22.svg" alt="" style="width:1.229px;height:29.259px;left:24.63px;top:0.17px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh23.svg" alt="" style="width:21.558px;height:21.558px;left:25.5px;top:0.17px;transform:translateZ(-14.684px) rotateX(-180deg) rotateZ(180deg)">
+              <img class="house-face" src="../assets/house/mesh24.svg" alt="" style="width:21.558px;height:21.558px;left:25.5px;top:0.17px;transform:translateZ(14.575px) rotateX(-180deg) rotateZ(180deg)">
+              <img class="house-face" src="../assets/house/mesh25.svg" alt="" style="width:0.504px;height:29.259px;left:24.28px;top:0.52px;transform:translateZ(-14.684px) rotateX(90deg) rotateY(-44.999deg)">
+              <img class="house-face" src="../assets/house/mesh26.svg" alt="" style="width:1.558px;height:1.558px;left:24.28px;top:0px;transform:translateZ(-14.684px) rotateX(-179.984deg) rotateY(0.016deg) rotateZ(180deg)">
+              <img class="house-face" src="../assets/house/mesh27.svg" alt="" style="width:1.558px;height:1.558px;left:22.72px;top:0px;transform:translateZ(14.574px) rotateX(0.016deg) rotateY(-0.016deg)">
+              <img class="house-face" src="../assets/house/mesh28.svg" alt="" style="width:1.463px;height:29.259px;left:22.72px;top:1.03px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(-44.999deg)">
+              <img class="house-face" src="../assets/house/mesh29.svg" alt="" style="width:0.74px;height:29.259px;left:23.75px;top:0px;transform:translateZ(-14.685px) rotateX(90deg) rotateY(45deg)">
+              <img class="house-face" src="../assets/house/mesh30.svg" alt="" style="width:0.74px;height:29.259px;left:22.72px;top:1.03px;transform:translateZ(14.575px) rotateX(-90deg) rotateY(-45deg)">
+                        </span>
+                    </span>
+                </a>
+            </div>
+            <p class="site-title">bryan zhou</p>
+            <nav class="social-links" aria-label="social">
+                <a class="social-icon" href="https://x.com/bzhourobotics" target="_blank" rel="noopener">
+                    <img src="../assets/x-icon.png" alt="X">
+                </a>
+                <a class="social-icon" href="https://www.linkedin.com/in/bryan-zhou-9b17832b2/" target="_blank" rel="noopener">
+                    <img src="../assets/linkedin-icon.png" alt="LinkedIn">
+                </a>
+            </nav>
+        </header>
+
+        <main class="content">
+            <div class="project-head">
+                <h1 class="project-title">esp32 laser tracker</h1>
+                <div class="title-rules" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+                <div class="project-text">
+                    <p>A remotely controllable laser and camera set-up, built around an ESP32-CAM and two servos.</p>
+                    <ul>
+                        <li>ESP32-CAM board for control and the camera.</li>
+                        <li>Two servos to move the laser.</li>
+                        <li>Components designed in Onshape and 3D printed on Bambu Lab X1C and P1P printers.</li>
+                    </ul>
+                </div>
+                <section class="carousel" aria-roledescription="carousel" aria-label="laser tracker photos">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide">
+                            <img src="../images/projects/laser-tracker/photo-1.jpg" alt="laser tracker build, photo 1" loading="lazy">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="../images/projects/laser-tracker/photo-2.jpg" alt="laser tracker build, photo 2" loading="lazy">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="../images/projects/laser-tracker/cad.png" alt="laser tracker CAD model in Onshape" loading="lazy">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="../images/projects/laser-tracker/photo-3.jpg" alt="laser tracker build, photo 3" loading="lazy">
+                        </li>
+                        <li class="carousel-slide">
+                            <video src="../laser-demo.mp4#t=0.1" controls muted playsinline preload="metadata" aria-label="laser tracker demo video"></video>
+                        </li>
+                    </ul>
+                    <button type="button" class="carousel-btn prev" aria-label="previous image"><img src="../assets/ui/carousel-prev.svg" alt=""></button>
+                    <button type="button" class="carousel-btn next" aria-label="next image"><img src="../assets/ui/carousel-next.svg" alt=""></button>
+                    <p class="carousel-status" aria-live="polite"></p>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

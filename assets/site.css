@@ -541,31 +541,43 @@ a.social-icon:focus-visible {
     line-height: normal;
 }
 
+/* Project names with a page: an understated underline that firms up on hover. */
+a.project-name {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: #c4c4c4;
+    text-underline-offset: 4px;
+}
+
+a.project-name:hover {
+    text-decoration-color: currentColor;
+}
+
 /* ---------- one screen, no page scroll ----------
    The page is locked to the viewport height. The portrait absorbs leftover height (it
    shrinks to fit, never past its Figma size), and the larger type, cards and gaps are
    capped by viewport height so short screens (e.g. laptops with browser chrome) still fit.
    On tall screens every cap is above the Figma value, so the design is unchanged.
    Below 520px of height (phones in landscape) fitting would make text unreadable, so the
-   page scrolls there instead. */
+   page scrolls there instead. Only the homepage (body.home) is locked; project pages scroll. */
 @media (min-height: 520px) {
-    html,
-    body {
+    html:has(> body.home),
+    body.home {
         height: 100%;
         overflow: hidden;
     }
 
-    .page {
+    .home .page {
         height: 100dvh;
         padding-block: min(var(--page-py), 3dvh);
         gap: min(var(--stack-gap), 4dvh);
     }
 
-    .site-header {
+    .home .site-header {
         flex: none;
     }
 
-    .content {
+    .home .content {
         flex: 1 1 auto;
         min-height: 0;
         gap: min(var(--stack-gap), 4dvh);
