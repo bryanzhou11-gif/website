@@ -101,6 +101,36 @@
     padding-bottom: 48px;
 }
 
+/* ---------- header ----------
+   Project pages use a shorter header: everything in it (height, house, name, icons, side
+   padding) at 75% of the homepage's size for the same breakpoint. */
+.project-page .site-header {
+    height: calc(var(--header-h) * 0.75);
+    padding-inline: calc(var(--header-px) * 0.75);
+}
+
+.project-page .house-link {
+    width: calc(57.6px * var(--house-scale) * 0.75);
+}
+
+.project-page .house {
+    top: calc(var(--house-top) * 0.75);
+    transform: scale(calc(var(--house-scale) * 0.75));
+}
+
+.project-page .site-title {
+    font-size: calc(var(--title-size) * 0.75);
+}
+
+.project-page .social-links {
+    gap: calc(var(--icon-gap) * 0.75);
+}
+
+.project-page .social-icon {
+    width: calc(var(--icon-size) * 0.75);
+    height: calc(var(--icon-size) * 0.75);
+}
+
 /* ---------- type 1: written overview + image carousel ---------- */
 
 @media (min-width: 900px) {
@@ -392,4 +422,84 @@
     width: 100%;
     height: auto;
     border: 1px solid #e3e3e3;
+}
+
+/* ---------- one screen, no page scroll (laptops and desktops) ----------
+   Like the homepage: project.js adds .fit to the body when the window is at least
+   900 × 600, and the page locks to the window height. Images, the deck and the sketches
+   shrink to the space left over (sized against .project-body, a size container). Text
+   is scaled by --t, which project.js lowers from 1 to 0.65 until everything fits; if it
+   still doesn't fit, project.js removes .fit and the page scrolls as before. Phones and
+   narrow windows always scroll: fitting this much text there would make it unreadable.
+   Nova (the sketch gallery) and pages with a large screenshot (Groundhog) always scroll too. */
+html:has(> body.project-page.fit),
+body.project-page.fit {
+    height: 100%;
+    overflow: hidden;
+}
+
+.project-page.fit .page {
+    height: 100dvh;
+    padding-block: min(var(--page-py), 3dvh);
+    gap: min(var(--stack-gap), 3dvh);
+}
+
+.project-page.fit .site-header {
+    flex: none;
+}
+
+.project-page.fit .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: min(var(--stack-gap), 2.5dvh);
+}
+
+.project-page.fit .project-head {
+    flex: none;
+    gap: min(clamp(12px, 2vw, 20px), 1.5dvh);
+}
+
+.project-page.fit .project-title {
+    font-size: min(clamp(40px, 6.6vw, 96px), 9.5dvh);
+}
+
+.project-page.fit .project-text,
+.project-page.fit .project-link {
+    font-size: calc(20px * var(--t, 1));
+}
+
+.project-page.fit .project-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-bottom: 0;
+    grid-template-rows: minmax(0, 1fr);
+    container-type: size;
+}
+
+/* type 1: text | carousel */
+.project-page.fit.type-1 .project-text {
+    padding-top: calc(34px * var(--t, 1));
+}
+
+.project-page.fit .carousel {
+    width: min(100%, 673px, calc(100cqh * 673 / 536));
+}
+
+/* type 2: deck | text */
+.project-page.fit.type-2 .project-body {
+    padding-top: calc(40px * var(--t, 1));
+}
+
+.project-page.fit.type-2 .project-text {
+    padding-top: calc(22px * var(--t, 1));
+}
+
+.project-page.fit.type-2 .project-link.repo {
+    margin-top: calc(4em * var(--t, 1));
+}
+
+.project-page.fit .deck {
+    width: min(100%, calc(100cqh * 16 / 9));
 }
