@@ -95,14 +95,30 @@
     // ---------- project dialogs ----------
     // Open from any [data-dialog] control, close on Close, Escape or a backdrop click,
     // then return focus to the control that opened them.
+    //
+    // A dialog with data-path (hardware, software, design) also has its own address: while
+    // it is open the address bar shows /hardware, and closing it shows / again. The address
+    // is swapped in place (replaceState), so no history entries are added and Back works as
+    // it does on the homepage. Visiting /hardware directly lands on hardware/index.html, which sends
+    // the browser to /?open=hardware; that opens the dialog and shows /hardware again.
+    // /software and /design work the same way.
     const openers = new WeakMap();
+    const routing = location.protocol.startsWith("http"); // not on file:// previews
+    const pathOf = (dialog) => (dialog.dataset.path ? "/" + dialog.dataset.path : "");
+    const setAddress = (path) => {
+        if (routing && location.pathname !== path) history.replaceState(null, "", path + location.hash);
+    };
+
+    const openDialog = (dialog, opener) => {
+        if (!dialog || dialog.open) return;
+        if (opener) openers.set(dialog, opener);
+        dialog.showModal();
+        if (pathOf(dialog)) setAddress(pathOf(dialog));
+    };
 
     document.querySelectorAll("[data-dialog]").forEach((opener) => {
         opener.addEventListener("click", () => {
-            const dialog = document.getElementById(opener.dataset.dialog);
-            if (!dialog || dialog.open) return;
-            openers.set(dialog, opener);
-            dialog.showModal();
+            openDialog(document.getElementById(opener.dataset.dialog), opener);
         });
     });
 
@@ -119,5 +135,25 @@
             const opener = openers.get(dialog);
             if (opener) opener.focus();
         });
+
+        // Put the address back as soon as the dialog closes, however it was closed. This
+        // watches the open attribute rather than the close event, which is queued and can
+        // arrive late; the observer runs right after the change.
+        if (pathOf(dialog)) {
+            new MutationObserver(() => {
+                if (!dialog.open) setAddress("/");
+            }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+        }
     });
+
+    // Arriving at /hardware, /software or /design (via ?open=…, or straight at the path).
+    if (routing) {
+        const here = location.pathname.replace(/\/+$/, "");
+        const wanted = new URLSearchParams(location.search).get("open") || here.slice(1);
+        const target = wanted && document.querySelector(`dialog[data-path="${CSS.escape(wanted)}"]`);
+        if (target) {
+            history.replaceState(null, "", "/" + location.hash); // drop ?open=…
+            openDialog(target);
+        }
+    }
 })();
