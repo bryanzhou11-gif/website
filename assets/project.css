@@ -371,11 +371,25 @@
     font-weight: 400;
 }
 
-.sketch-stage img {
+.type-3 .project-intro {
+    max-width: 900px;
+}
+
+.sketch-stages {
+    align-items: start;
+}
+
+/* Sketches keep their own proportions (paper scans are wide, phone screens tall);
+   each opens full size in a new tab. */
+.sketch-stage a {
     display: block;
     width: 100%;
     max-width: 377px;
-    aspect-ratio: 377 / 390;
-    object-fit: cover;
-    background: #f2f2f2;
+}
+
+.sketch-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e3e3e3;
 }
