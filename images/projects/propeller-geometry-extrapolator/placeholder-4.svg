@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="994" height="696" viewBox="0 0 994 696">
-<defs><pattern id="c" width="48" height="48" patternUnits="userSpaceOnUse">
-<rect width="48" height="48" fill="#f7f7f7"/><rect width="24" height="24" fill="#e9e9e9"/><rect x="24" y="24" width="24" height="24" fill="#e9e9e9"/>
-</pattern></defs>
-<rect width="994" height="696" fill="url(#c)"/>
-<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-size="35" fill="#8a8a8a">image 4 placeholder</text>
-</svg>
