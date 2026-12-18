@@ -71,8 +71,45 @@
             .some((el) => el.getBoundingClientRect().bottom > limit);
     };
 
+    // The peek (pages with a large screenshot, see project.css): size the deck and text
+    // into a first row that ends where the screenshot should start, so the caption and
+    // the top of the screenshot show at the bottom of the window. Text steps down like
+    // .fit; if it can't fit, drop .peek and the page lays out as usual.
+    const figure = document.querySelector(".project-figure");
+    const projectBody = document.querySelector(".project-body");
+    const MIN_TOP = 220; // never squeeze the deck and text into less than this
+
+    const peek = () => {
+        body.classList.add("peek");
+        // How much of the figure shows: the caption plus the top of the screenshot.
+        const visible = Math.min(200, Math.max(120, innerHeight * 0.16));
+        for (let t = 1; t >= MIN_SCALE - 1e-9; t -= 0.025) {
+            body.style.setProperty("--t", t.toFixed(3));
+            const cs = getComputedStyle(projectBody);
+            const rowTop = projectBody.getBoundingClientRect().top + scrollY + parseFloat(cs.paddingTop);
+            const gap = parseFloat(cs.rowGap) || 0;
+            const topH = Math.round(innerHeight - visible - gap - rowTop);
+            if (topH < MIN_TOP) break;
+            body.style.setProperty("--top-h", topH + "px");
+            const limit = rowTop + topH + 1 - scrollY;
+            const over = [...projectBody.querySelectorAll(".project-text, .project-link, .deck")]
+                .some((el) => !figure.contains(el) && el.getBoundingClientRect().bottom > limit);
+            if (!over) return;
+        }
+        body.classList.remove("peek");
+        body.style.removeProperty("--t");
+        body.style.removeProperty("--top-h");
+    };
+
     const fit = () => {
         body.style.removeProperty("--t");
+        body.style.removeProperty("--top-h");
+        body.classList.remove("peek");
+        if (figure && projectBody && roomy.matches) {
+            body.classList.remove("fit");
+            peek();
+            return;
+        }
         // Pages that scroll instead: the sketch gallery (type 3, Nova), whose tall sketches
         // get too small, and any page with a large screenshot below its content (Groundhog).
         const scrolls = body.classList.contains("type-3") || !!document.querySelector(".project-figure");

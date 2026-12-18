@@ -366,6 +366,31 @@
     white-space: nowrap;
 }
 
+/* A large captioned screenshot below the deck and text, spanning both columns; it opens
+   full size in a new tab. */
+.project-figure {
+    grid-column: 1 / -1;
+    margin: 0;
+    margin-top: 16px;
+}
+
+.project-figure a {
+    display: block;
+}
+
+.project-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e3e3e3;
+}
+
+.project-figure figcaption {
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #474747;
+}
+
 /* ---------- type 3: lofi / midfi / hifi sketch gallery ---------- */
 
 .type-3 .project-intro {
@@ -502,4 +527,55 @@ body.project-page.fit {
 
 .project-page.fit .deck {
     width: min(100%, calc(100cqh * 16 / 9));
+}
+
+/* ---------- the peek: a screenshot that starts on the first screen ----------
+   On pages with a large screenshot below the deck and text (Groundhog), project.js adds
+   .peek on windows at least 900 x 600: the deck and text are sized into a first row of
+   height --top-h, so the caption and the top of the screenshot show at the bottom of the
+   window and run past it, a cue that the page scrolls. Text is scaled by --t as in .fit. */
+.project-page.peek .page {
+    padding-block: min(var(--page-py), 3dvh);
+    gap: min(var(--stack-gap), 3dvh);
+}
+
+.project-page.peek .content {
+    gap: min(var(--stack-gap), 2.5dvh);
+}
+
+.project-page.peek .project-head {
+    gap: min(clamp(12px, 2vw, 20px), 1.5dvh);
+}
+
+.project-page.peek .project-title {
+    font-size: min(clamp(40px, 6.6vw, 96px), 9.5dvh);
+}
+
+.project-page.peek .project-text,
+.project-page.peek .project-link {
+    font-size: calc(20px * var(--t, 1));
+}
+
+.project-page.peek .project-body {
+    grid-template-rows: var(--top-h) auto;
+}
+
+.project-page.peek.type-2 .project-body {
+    padding-top: calc(40px * var(--t, 1));
+}
+
+.project-page.peek.type-2 .project-text {
+    padding-top: calc(22px * var(--t, 1));
+}
+
+.project-page.peek.type-2 .project-link.repo {
+    margin-top: calc(4em * var(--t, 1));
+}
+
+.project-page.peek .deck {
+    width: min(100%, calc(var(--top-h) * 16 / 9));
+}
+
+.project-page.peek .project-figure {
+    margin-top: 0;
 }
