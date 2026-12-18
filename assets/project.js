@@ -55,4 +55,54 @@
 
         show(0);
     });
+
+    // ---------- one screen, no page scroll ----------
+    // On windows at least 900 × 600, lock the page to the window (.fit, see project.css)
+    // and lower the text scale --t until nothing runs past the bottom of the content area.
+    // If even the smallest scale doesn't fit, drop .fit and let the page scroll.
+    const body = document.body;
+    const main = document.querySelector("main.content");
+    const roomy = window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+    const MIN_SCALE = 0.65;
+
+    const overflows = () => {
+        const limit = main.getBoundingClientRect().bottom + 1;
+        return [...main.querySelectorAll(".project-text, .project-link, .deck, .carousel")]
+            .some((el) => el.getBoundingClientRect().bottom > limit);
+    };
+
+    const fit = () => {
+        body.style.removeProperty("--t");
+        // Pages that scroll instead: the sketch gallery (type 3, Nova), whose tall sketches
+        // get too small, and any page with a large screenshot below its content (Groundhog).
+        const scrolls = body.classList.contains("type-3") || !!document.querySelector(".project-figure");
+        body.classList.toggle("fit", roomy.matches && !!main && !scrolls);
+        if (!body.classList.contains("fit")) return;
+        for (let t = 1; t >= MIN_SCALE - 1e-9; t -= 0.025) {
+            body.style.setProperty("--t", t.toFixed(3));
+            if (!overflows()) return;
+        }
+        body.classList.remove("fit"); // too much to fit legibly: scroll instead
+        body.style.removeProperty("--t");
+    };
+
+    let pending = 0;
+    const refit = () => {
+        clearTimeout(pending);
+        pending = setTimeout(fit, 30);
+    };
+
+    fit();
+    window.addEventListener("resize", refit);
+    window.addEventListener("load", refit);
+    if (document.fonts) document.fonts.ready.then(refit);
+    // Late web fonts or images change text and image sizes after the first fit; refit
+    // when any of them resizes (fit is idempotent, so this settles after one pass).
+    if (window.ResizeObserver && main) {
+        const ro = new ResizeObserver(refit);
+        main.querySelectorAll(".project-text, .project-link").forEach((el) => ro.observe(el));
+    }
+    document.querySelectorAll("main img").forEach((img) => {
+        if (!img.complete) img.addEventListener("load", refit, { once: true });
+    });
 })();
